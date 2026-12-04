@@ -154,4 +154,4 @@ pnpm run deploy
 
 ## 📄 License
 
-MIT © [AIKit LLC](https://github.com/AIKitLLC)
+[MIT](./LICENSE) © [AIKit LLC](https://github.com/AIKitLLC)
