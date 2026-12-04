@@ -74,3 +74,7 @@ During `next build` the local platform proxy sets `persist: false`, so the page-
 Playwright stays out of this workflow. `tests/e2e/frontend.e2e.spec.ts` still expects the blank template, so an E2E job would fail for a reason that is already on `main`.
 
 `.github/workflows/architecture.yml` stays report-only: `continue-on-error: true`, `permissions` `contents: read` and `actions: read`, `timeout-minutes: 20`, action commit `2fde72bcf6cd1f861b8f25b09c0a1d7bc83b820d` (tag `v0.4.1`), PyPI `arcade-agent-version: "0.4.1"`. PR comments and artifact upload stay off. A red analysis does not block merge. Tony still has to approve.
+
+## Red-team doctrine
+
+Pull-request review follows the red-team doctrine vendored at `third_party/redteam-doctrine/` (source commit `005aa7207445cc98a2c29428a137629681d304b4`, doctrine 0.1.0-draft). The verdict is `pass`, `warn`, or `block`. Every claim must map to evidence: a test name, an artifact field, or a commit SHA. Agents may open pull requests; they never merge. The owner merges. This repository does not run a blocking doctrine workflow.

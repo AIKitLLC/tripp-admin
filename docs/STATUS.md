@@ -1,8 +1,12 @@
 # Status
 
-Last updated: 2026-10-17. Update this file in the same PR as every change. CI on this branch runs `pnpm run build` (`next build`), then `pnpm exec opennextjs-cloudflare build` with no Cloudflare token, then `node scripts/production-secret-smoke.mjs`. That smoke test starts the built Worker with `wrangler dev --local`, `NODE_ENV=production`, and no `PAYLOAD_SECRET`, and requires the production secret error. CI also rejects added lines in `ci/tsc-baseline.txt` and runs `node --test scripts/baseline-ratchet.test.mjs` to prove that rejection. `ignoreBuildErrors` stays on. `tsc --noEmit` reports 45 diagnostics, down from 49 on `main`, and CI fails if that set changes. CODEOWNERS requests Tony's review and blocks nothing until he requires code-owner review on `main`. Branch protection is still his decision.
+Last updated: 2026-12-04. Update this file in the same PR as every change. CI on this branch runs `pnpm run build` (`next build`), then `pnpm exec opennextjs-cloudflare build` with no Cloudflare token, then `node scripts/production-secret-smoke.mjs`. That smoke test starts the built Worker with `wrangler dev --local`, `NODE_ENV=production`, and no `PAYLOAD_SECRET`, and requires the production secret error. CI also rejects added lines in `ci/tsc-baseline.txt` and runs `node --test scripts/baseline-ratchet.test.mjs` to prove that rejection. `ignoreBuildErrors` stays on. `tsc --noEmit` reports 45 diagnostics, down from 49 on `main`, and CI fails if that set changes. CODEOWNERS requests Tony's review and blocks nothing until he requires code-owner review on `main`. Branch protection is still his decision.
 
 Data below is from `gh` against `AIKitLLC/tripp-admin` on that date. Default branch is `main`. Latest commit on `main` is `8566cdf` (PR #12, Next.js 16.4.1). This branch closes public signup, adds collection access, upgrades Payload to 3.91.0, and rate-limits auth and `/api/tripp/*`. Needs Security (Chuyên gia Bảo mật) PASS before merge. Do not deploy.
+
+## This pull request (2026-12-04)
+
+Vendors the red-team doctrine at `third_party/redteam-doctrine/` from source commit `005aa7207445cc98a2c29428a137629681d304b4` (doctrine 0.1.0-draft) and adds a pointer in `AGENTS.md`. Does not add a blocking doctrine workflow and does not change `.github/workflows/architecture.yml`. The issue and pull-request snapshot below is from 2026-10-17 and is not refreshed here.
 
 ## GitHub now
 
