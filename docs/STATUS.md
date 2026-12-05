@@ -1,8 +1,12 @@
 # Status
 
-Last updated: 2026-12-04 for the #20/#22 test-only changes; the remaining snapshot below is from 2026-10-17. Update this file in the same PR as every change. CI on this branch runs `pnpm run build` (`next build`), then `pnpm exec opennextjs-cloudflare build` with no Cloudflare token, then `node scripts/production-secret-smoke.mjs`. That smoke test starts the built Worker with `wrangler dev --local`, `NODE_ENV=production`, and no `PAYLOAD_SECRET`, and requires the production secret error. CI also rejects added lines in `ci/tsc-baseline.txt` and runs `node --test scripts/baseline-ratchet.test.mjs` to prove that rejection. `ignoreBuildErrors` stays on. `tsc --noEmit` reports 45 diagnostics, down from 49 on `main`, and CI fails if that set changes. CODEOWNERS requests Tony's review and blocks nothing until he requires code-owner review on `main`. Branch protection is still his decision.
+Last updated: 2026-12-05. Update this file in the same PR as every change. CI on this branch runs `pnpm run build` (`next build`), then `pnpm exec opennextjs-cloudflare build` with no Cloudflare token, then `node scripts/production-secret-smoke.mjs`. That smoke test starts the built Worker with `wrangler dev --local`, `NODE_ENV=production`, and no `PAYLOAD_SECRET`, and requires the production secret error. CI also rejects added lines in `ci/tsc-baseline.txt` and runs `node --test scripts/baseline-ratchet.test.mjs` to prove that rejection. `ignoreBuildErrors` stays on. `tsc --noEmit` reports 45 diagnostics, down from 49 on `main`, and CI fails if that set changes. CODEOWNERS requests Tony's review and blocks nothing until he requires code-owner review on `main`. Branch protection is still his decision.
 
 Data below is from `gh` against `AIKitLLC/tripp-admin` on that date. Default branch is `main`. Latest commit on `main` is `8566cdf` (PR #12, Next.js 16.4.1). This branch closes public signup, adds collection access, upgrades Payload to 3.91.0, and rate-limits auth and `/api/tripp/*`. Needs Security (Chuyên gia Bảo mật) PASS before merge. Do not deploy.
+
+## This pull request (2026-12-05)
+
+Replaces the in-tree review-doctrine copy with a pointer in `AGENTS.md` to the public ArcadeAttest repository, pinned at commit `1ee3049faa6b3b6dfc5f5cf1cab5ad0d32006964`. Docs only: no workflow, trigger, or permission change. The issue and pull-request snapshot below is from 2026-10-17 and is not refreshed here.
 
 ## GitHub now
 
