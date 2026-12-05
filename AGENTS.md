@@ -75,6 +75,8 @@ Playwright stays out of this workflow. `tests/e2e/frontend.e2e.spec.ts` still ex
 
 `.github/workflows/architecture.yml` stays report-only: `continue-on-error: true`, `permissions` `contents: read` and `actions: read`, `timeout-minutes: 20`, action commit `2fde72bcf6cd1f861b8f25b09c0a1d7bc83b820d` (tag `v0.4.1`), PyPI `arcade-agent-version: "0.4.1"`. PR comments and artifact upload stay off. A red analysis does not block merge. Tony still has to approve.
 
-## Red-team doctrine
+## Review doctrine
 
-Pull-request review follows the red-team doctrine vendored at `third_party/redteam-doctrine/` (source commit `005aa7207445cc98a2c29428a137629681d304b4`, doctrine 0.1.0-draft). The verdict is `pass`, `warn`, or `block`. Every claim must map to evidence: a test name, an artifact field, or a commit SHA. Agents may open pull requests; they never merge. The owner merges. This repository does not run a blocking doctrine workflow.
+Pull-request review follows the public ArcadeAttest review loop (https://github.com/arcade-red-team/arcade-attest, MIT License, Copyright (c) 2026 Tony Nguyen), pinned at commit `1ee3049faa6b3b6dfc5f5cf1cab5ad0d32006964`. The analyzer is arcade-agent (https://github.com/arcade-agent/arcade-agent, MIT License, Copyright (c) 2026 Duc Le), run as the Action pinned at release v0.4.1 (`2fde72bcf6cd1f861b8f25b09c0a1d7bc83b820d`) in `.github/workflows/architecture.yml`.
+
+The verdict is `pass`, `warn`, or `block`. Every claim must map to evidence: a test name, an artifact field, or a commit SHA. No LLM judge. Agents may open pull requests; they never merge. The owner merges. This repository does not run a blocking doctrine workflow and does not use ArcadeAttest's on-chain or EAS features.
