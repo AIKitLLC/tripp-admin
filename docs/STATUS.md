@@ -16,7 +16,6 @@ Data below is from `gh` against `AIKitLLC/tripp-admin` on that date. Default bra
 
 ### 2026-12-04 test-only update
 
-- Open test/style issues from the current batch: #20, #21, #22, and #23.
 - This PR adds `tests/int/cards.int.spec.ts` for #20 and is the open PR for that issue. It changes no production behavior.
 - Milestones and known blockers below are unchanged.
 
