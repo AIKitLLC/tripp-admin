@@ -155,3 +155,9 @@ pnpm run deploy
 ## 📄 License
 
 [MIT](./LICENSE) © [AIKit LLC](https://github.com/AIKitLLC)
+
+---
+
+## 🤝 Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, the checks CI runs on every pull request, where the tests live, and how to report a security issue.
