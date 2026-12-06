@@ -26,7 +26,7 @@ pnpm test:e2e                            # Playwright (for UI changes)
 
 ### The typecheck baseline ratchet
 
-`node scripts/typecheck-baseline.mjs` compares the current TypeScript error count against the committed baseline in `ci/tsc-baseline.txt`. CI fails if the number of errors grows. The ratchet can only shrink: fix an error, and the baseline is lowered accordingly. Never raise the baseline to make CI pass — fix the error instead. If you intentionally change the baseline, explain why in the PR description.
+`node scripts/typecheck-baseline.mjs` compares each diagnostic's file, TypeScript error code, and message against `ci/tsc-baseline.txt`. It fails for both new diagnostics and diagnostics that are no longer reported. When you fix an existing error, run `node scripts/typecheck-baseline.mjs --write`, review the diff, and commit the corresponding removal. The ratchet in CI rejects added baseline lines relative to the merge base, so fix any new diagnostics rather than adding them to the baseline.
 
 ## Where tests go
 
@@ -35,7 +35,7 @@ pnpm test:e2e                            # Playwright (for UI changes)
 
 ## Security
 
-- Report vulnerabilities privately (see the security policy in the README) — do not open public issues with exploit details.
+- Report vulnerabilities privately to the maintainers. Do not share sensitive details in public issues or pull requests.
 - Never post secrets, tokens, real emails or passwords in issues, tests, fixtures or PR descriptions.
 
 ## Labels
@@ -47,4 +47,4 @@ pnpm test:e2e                            # Playwright (for UI changes)
 
 - Keep changes focused; small PRs merge faster.
 - Link the issue you fix (`Closes #N`) and say what you verified.
-- CI runs lint, the typecheck baseline, and integration tests.
+- CI runs lint, the baseline check and ratchet fixture, integration tests, the build, and the OpenNext bundle, among other checks.

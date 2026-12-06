@@ -152,11 +152,9 @@ pnpm run deploy
 
 ---
 
-
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, checks and the typecheck baseline ratchet.
-
 
 ## 📄 License
 
