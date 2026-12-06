@@ -4,6 +4,7 @@ import {
   SPREAD_IDS,
   LISTING_SPREAD_COUNTS,
   getSpreadConfig,
+  snapshotSpread,
   validateSpreadConfig,
 } from '@/lib/tripp/spreads'
 
@@ -50,13 +51,20 @@ describe('getSpreadConfig', () => {
 
 describe('validateSpreadConfig', () => {
   const reject = (mutate: (config: Record<string, unknown>) => void) => {
-    const config = structuredClone(validThree()) as unknown as Record<string, unknown>
+    const config = validThree() as unknown as Record<string, unknown>
     mutate(config)
     expect(validateSpreadConfig(config)).toBeNull()
   }
 
   it('accepts a valid config', () => {
     expect(validateSpreadConfig(validThree())).not.toBeNull()
+  })
+
+  it('rejects null, arrays, and strings', () => {
+    const values: unknown[] = [null, [], 'three']
+    for (const value of values) {
+      expect(validateSpreadConfig(value), JSON.stringify(value)).toBeNull()
+    }
   })
 
   it('rejects an extra key', () => {
@@ -133,5 +141,12 @@ describe('validateSpreadConfig', () => {
     reject((c) => {
       c.provenance = 'original'
     })
+  })
+})
+
+describe('snapshotSpread', () => {
+  it('throws spread_config when count does not match the positions', () => {
+    const invalid = { ...validThree(), count: 2 }
+    expect(() => snapshotSpread(invalid)).toThrow('spread_config')
   })
 })
