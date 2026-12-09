@@ -1,5 +1,7 @@
 # Tripp Tarot & Chat Service (Admin Portal)
 
+[English](README.en.md) | **Tiếng Việt**
+
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/AIKitLLC/tripp-admin)
 
 **Tripp Admin** là nền tảng quản trị dịch vụ và giao diện trải bài Tarot AI tiếng Việt, được xây dựng trên kiến trúc **Cloudflare Serverless Edge** dựa trên template [cloudflare-admin-template](https://github.com/AIKitLLC/cloudflare-admin-template).
