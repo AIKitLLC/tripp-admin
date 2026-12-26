@@ -1,26 +1,26 @@
 # Status
 
-Last updated: 2026-12-05. Update this file in the same PR as every change. CI on this branch runs `pnpm run build` (`next build`), then `pnpm exec opennextjs-cloudflare build` with no Cloudflare token, then `node scripts/production-secret-smoke.mjs`. That smoke test starts the built Worker with `wrangler dev --local`, `NODE_ENV=production`, and no `PAYLOAD_SECRET`, and requires the production secret error. CI also rejects added lines in `ci/tsc-baseline.txt` and runs `node --test scripts/baseline-ratchet.test.mjs` to prove that rejection. `ignoreBuildErrors` stays on. `tsc --noEmit` reports 45 diagnostics, down from 49 on `main`, and CI fails if that set changes. CODEOWNERS requests Tony's review and blocks nothing until he requires code-owner review on `main`. Branch protection is still his decision.
+Last updated: 2026-12-25. Update this file in the same PR as every change. CI on this branch runs `pnpm run build` (`next build`), then `pnpm exec opennextjs-cloudflare build` with no Cloudflare token, then `node scripts/production-secret-smoke.mjs`. That smoke test starts the built Worker with `wrangler dev --local`, `NODE_ENV=production`, and no `PAYLOAD_SECRET`, and requires the production secret error. CI also rejects added lines in `ci/tsc-baseline.txt` and runs `node --test scripts/baseline-ratchet.test.mjs` to prove that rejection. `ignoreBuildErrors` stays on. `tsc --noEmit` reports 45 diagnostics, down from 49 on `main`, and CI fails if that set changes. CODEOWNERS requests Tony's review and blocks nothing until he requires code-owner review on `main`. Branch protection is still his decision.
 
-Data below is from `gh` against `AIKitLLC/tripp-admin` on that date. Default branch is `main`. Latest commit on `main` is `8566cdf` (PR #12, Next.js 16.4.1). This branch closes public signup, adds collection access, upgrades Payload to 3.91.0, and rate-limits auth and `/api/tripp/*`. Needs Security (Chuyên gia Bảo mật) PASS before merge. Do not deploy.
+GitHub snapshot for `AIKitLLC/tripp-admin` before opening this PR. The default branch is `main` at `7dfd007` (#36).
 
-## This pull request (2026-12-05)
+## This pull request (2026-12-25)
 
-Replaces the in-tree review-doctrine copy with a pointer in `AGENTS.md` to the public ArcadeAttest repository, pinned at commit `1ee3049faa6b3b6dfc5f5cf1cab5ad0d32006964`. Docs only: no workflow, trigger, or permission change. The issue and pull-request snapshot below is from 2026-10-17 and is not refreshed here.
+Closes #23. The frontend stylesheet starts with mobile styles and applies wider layouts at the existing breakpoints. The four clamped white values now use `#fff`.
 
 ## GitHub now
 
 | Kind | State |
 | --- | --- |
-| Open issues | #3 secret, #4 template shell, #5 seed route, #6 `ignoreBuildErrors`, #7 reading engine, #8 static client (labels set, no milestone). #10 Users access lockdown (no labels, no milestone). #13 security hardening (this PR). |
-| Closed issues | #2 standards. |
-| Open pull requests | [#14](https://github.com/AIKitLLC/tripp-admin/pull/14) closes #13. #12 is merged. #1, #9, and #11 are merged. |
+| Open issues | #3, #4, #6, #7, #8, #15, #16, #17, #18, #23 |
+| Closed issues | #2, #5, #10, #13, #20, #21, #22, #24, #25 |
+| Open pull requests | None at the time of the check. This change addresses #23. |
 | Milestones | None. `M1 Foundation` and `M2 Reading service` are still only proposed below. |
 | Labels | GitHub defaults plus the `type:*`, `area:*`, `status:*`, and `priority:*` labels from the table below. None were deleted. |
 
 ## Known blockers
 
-1. Milestones were not created, and no issue is assigned to one. #10 has no labels.
+1. Milestones were not created, and no issue is assigned to one.
 2. The live reading and chat routes do not call the domain engine or Workers AI. See `docs/ARCHITECTURE.md`.
 3. The Payload secret was removed from the tree. The old value is still in public git history, so it is treated as exposed. Rotation is pending: the live Worker `tripp-admin` (`tripp-admin.tuannx87.workers.dev`) runs on the partner TRIPP Cloudflare account, and the CTO's Wrangler login gets an authentication error (code 10000) on that account's Worker secrets, so it could not rotate `PAYLOAD_SECRET` on 2026-10-17. Tracked in #3. This file does not repeat the value. CI generates a throwaway `PAYLOAD_SECRET` and does not read that value.
 

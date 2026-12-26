@@ -22,16 +22,15 @@ body,
 
 body {
   font-family: system-ui;
-  font-size: 18px;
-  line-height: 32px;
+  font-size: 15px;
+  line-height: 24px;
 
   margin: 0;
-  color: rgb(1000, 1000, 1000);
+  color: #fff;
 
-  /* stylelint-disable-next-line plugin/no-max-width-media-query -- TODO: pre-existing; migrate to a mobile-first min-width query */
-  @media (max-width: 1024px) {
-    font-size: 15px;
-    line-height: 24px;
+  @media (min-width: 1024.02px) {
+    font-size: 18px;
+    line-height: 32px;
   }
 }
 
@@ -42,37 +41,33 @@ img {
 }
 
 h1 {
-  margin: 40px 0;
-  font-size: 64px;
-  line-height: 70px;
+  margin: 24px 0;
+  font-size: 32px;
+  line-height: 32px;
   font-weight: bold;
 
-  /* stylelint-disable-next-line plugin/no-max-width-media-query -- TODO: pre-existing; migrate to a mobile-first min-width query */
-  @media (max-width: 1024px) {
-    margin: 24px 0;
-    font-size: 42px;
-    line-height: 42px;
-  }
-
-  /* stylelint-disable-next-line plugin/no-max-width-media-query -- TODO: pre-existing; migrate to a mobile-first min-width query */
-  @media (max-width: 768px) {
+  @media (min-width: 400.02px) {
     font-size: 38px;
     line-height: 38px;
   }
 
-  /* stylelint-disable-next-line plugin/no-max-width-media-query -- TODO: pre-existing; migrate to a mobile-first min-width query */
-  @media (max-width: 400px) {
-    font-size: 32px;
-    line-height: 32px;
+  @media (min-width: 768.02px) {
+    font-size: 42px;
+    line-height: 42px;
+  }
+
+  @media (min-width: 1024.02px) {
+    margin: 40px 0;
+    font-size: 64px;
+    line-height: 70px;
   }
 }
 
 p {
-  margin: 24px 0;
+  margin: var(--spacer-3) 0;
 
-  /* stylelint-disable-next-line plugin/no-max-width-media-query -- TODO: pre-existing; migrate to a mobile-first min-width query */
-  @media (max-width: 1024px) {
-    margin: var(--spacer-3) 0;
+  @media (min-width: 1024.02px) {
+    margin: 24px 0;
   }
 }
 
@@ -100,14 +95,13 @@ svg {
   justify-content: space-between;
   align-items: center;
   height: 100vh;
-  padding: 45px;
+  padding: 24px;
   max-width: 1024px;
   margin: 0 auto;
   overflow: hidden;
 
-  /* stylelint-disable-next-line plugin/no-max-width-media-query -- TODO: pre-existing; migrate to a mobile-first min-width query */
-  @media (max-width: 400px) {
-    padding: 24px;
+  @media (min-width: 400.02px) {
+    padding: 45px;
   }
 
   .content {
@@ -135,26 +129,26 @@ svg {
 
     .admin {
       color: rgb(0, 0, 0);
-      background: rgb(1000, 1000, 1000);
+      background: #fff;
       border: 1px solid rgb(0, 0, 0);
     }
 
     .docs {
-      color: rgb(1000, 1000, 1000);
+      color: #fff;
       background: rgb(0, 0, 0);
-      border: 1px solid rgb(1000, 1000, 1000);
+      border: 1px solid #fff;
     }
   }
 
   .footer {
     display: flex;
     align-items: center;
-    gap: 8px;
+    flex-direction: column;
+    gap: 6px;
 
-    /* stylelint-disable-next-line plugin/no-max-width-media-query -- TODO: pre-existing; migrate to a mobile-first min-width query */
-    @media (max-width: 1024px) {
-      flex-direction: column;
-      gap: 6px;
+    @media (min-width: 1024.02px) {
+      flex-direction: row;
+      gap: 8px;
     }
 
     p {
