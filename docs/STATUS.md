@@ -1,20 +1,20 @@
 # Status
 
-Last updated: 2026-12-25. Update this file in the same PR as every change. CI on this branch runs `pnpm run build` (`next build`), then `pnpm exec opennextjs-cloudflare build` with no Cloudflare token, then `node scripts/production-secret-smoke.mjs`. That smoke test starts the built Worker with `wrangler dev --local`, `NODE_ENV=production`, and no `PAYLOAD_SECRET`, and requires the production secret error. CI also rejects added lines in `ci/tsc-baseline.txt` and runs `node --test scripts/baseline-ratchet.test.mjs` to prove that rejection. `ignoreBuildErrors` stays on. `tsc --noEmit` reports 45 diagnostics, down from 49 on `main`, and CI fails if that set changes. CODEOWNERS requests Tony's review and blocks nothing until he requires code-owner review on `main`. Branch protection is still his decision.
+Last updated: 2026-12-30. Update this file in the same PR as every change. CI on this branch runs `pnpm run build` (`next build`), then `pnpm exec opennextjs-cloudflare build` with no Cloudflare token, then `node scripts/production-secret-smoke.mjs`. That smoke test starts the built Worker with `wrangler dev --local`, `NODE_ENV=production`, and no `PAYLOAD_SECRET`, and requires the production secret error. CI also rejects added lines in `ci/tsc-baseline.txt` and runs `node --test scripts/baseline-ratchet.test.mjs` to prove that rejection. `ignoreBuildErrors` stays on. `tsc --noEmit` reports 45 diagnostics, down from 49 on `main`, and CI fails if that set changes. CODEOWNERS requests Tony's review and blocks nothing until he requires code-owner review on `main`. Branch protection is still his decision.
 
-GitHub snapshot for `AIKitLLC/tripp-admin` before opening this PR. The default branch is `main` at `7dfd007` (#36).
+GitHub snapshot for `AIKitLLC/tripp-admin` before opening this PR. The default branch is `main` at `5a0d746` (#37).
 
-## This pull request (2026-12-25)
+## This pull request (2026-12-30)
 
-Closes #23. The frontend stylesheet starts with mobile styles and applies wider layouts at the existing breakpoints. The four clamped white values now use `#fff`.
+Closes #4. The public homepage uses the Tripp title, a Vietnamese description and language tag, and a single main landmark. The frontend smoke test checks the live page headings instead of the starter template.
 
 ## GitHub now
 
 | Kind | State |
 | --- | --- |
-| Open issues | #3, #4, #6, #7, #8, #15, #16, #17, #18, #23 |
-| Closed issues | #2, #5, #10, #13, #20, #21, #22, #24, #25 |
-| Open pull requests | None at the time of the check. This change addresses #23. |
+| Open issues | #3, #4, #6, #7, #8, #15, #16, #17, #18 |
+| Closed issues | #2, #5, #10, #13, #20, #21, #22, #23, #24, #25 |
+| Open pull requests | None at the time of the check. This change addresses #4. |
 | Milestones | None. `M1 Foundation` and `M2 Reading service` are still only proposed below. |
 | Labels | GitHub defaults plus the `type:*`, `area:*`, `status:*`, and `priority:*` labels from the table below. None were deleted. |
 
